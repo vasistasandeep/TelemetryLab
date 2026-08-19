@@ -1,69 +1,101 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex-1 flex flex-col items-center justify-center px-4 py-20">
+      {/* Hero */}
+      <div className="text-center max-w-3xl mx-auto space-y-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/5 text-xs font-mono text-accent">
+          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          AI-Powered Observability Triage
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground">
+          Debug Observability
+          <br />
+          <span className="text-accent">10x Faster</span>
+        </h1>
+
+        <p className="text-lg text-muted max-w-xl mx-auto">
+          Interactive playgrounds for OTel pipelines, cardinality simulation,
+          trace analysis, and SLO budgets — plus an AI triage engine that
+          diagnoses your observability issues in seconds.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <Link
+            href="/playground/otel-builder"
+            className="px-6 py-3 rounded-lg bg-accent text-white font-semibold text-sm hover:bg-accent/90 transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Try Playgrounds — Free
+          </Link>
+          <Link
+            href="/diagnose"
+            className="px-6 py-3 rounded-lg border border-border text-foreground font-semibold text-sm hover:bg-card transition-colors"
           >
-            Documentation
-          </a>
+            Run AI Diagnosis
+          </Link>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Feature Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mt-20">
+        {[
+          {
+            title: "OTel Pipeline Builder",
+            description: "Drag-and-drop collector config with real-time YAML generation",
+            href: "/playground/otel-builder",
+            icon: "⚙️",
+          },
+          {
+            title: "Cardinality Simulator",
+            description: "See how high-cardinality labels explode your series count and costs",
+            href: "/playground/cardinality-simulator",
+            icon: "📊",
+          },
+          {
+            title: "Trace Waterfall",
+            description: "Explore distributed traces and simulate 504 timeouts",
+            href: "/playground/trace-waterfall",
+            icon: "🌊",
+          },
+          {
+            title: "SLO Calculator",
+            description: "Calculate error budgets and multi-window burn rate thresholds",
+            href: "/playground/slo-calculator",
+            icon: "🎯",
+          },
+        ].map((feature) => (
+          <Link
+            key={feature.href}
+            href={feature.href}
+            className="rounded-xl border border-border bg-card p-5 hover:border-accent/40 hover:bg-card/80 transition-colors group"
+          >
+            <span className="text-2xl">{feature.icon}</span>
+            <h3 className="mt-3 text-sm font-semibold text-foreground group-hover:text-accent transition-colors">
+              {feature.title}
+            </h3>
+            <p className="mt-1 text-xs text-muted leading-relaxed">
+              {feature.description}
+            </p>
+          </Link>
+        ))}
+      </div>
+
+      {/* AI Triage Section */}
+      <div className="mt-20 max-w-2xl mx-auto text-center space-y-4">
+        <h2 className="text-2xl font-bold text-foreground">AI Triage Engine</h2>
+        <p className="text-muted">
+          Paste your OTel config, PromQL queries, or trace data. Get a structured
+          diagnosis with root cause analysis, topology visualization, and
+          production-ready remediation steps.
+        </p>
+        <div className="flex items-center justify-center gap-3 text-xs text-muted font-mono">
+          <span className="px-2 py-1 rounded bg-card border border-border">3 free credits</span>
+          <span>•</span>
+          <span className="px-2 py-1 rounded bg-card border border-border">Pro = unlimited</span>
+        </div>
+      </div>
+    </main>
   );
 }
